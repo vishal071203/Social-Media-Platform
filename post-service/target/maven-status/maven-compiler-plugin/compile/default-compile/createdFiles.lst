@@ -1,0 +1,6 @@
+com\socialmedia\post\repository\PostRepository.class
+com\socialmedia\post\controller\PostController.class
+com\socialmedia\post\dto\CreatePostRequest.class
+com\socialmedia\post\model\Post.class
+com\socialmedia\post\PostServiceApplication.class
+com\socialmedia\post\service\PostService.class

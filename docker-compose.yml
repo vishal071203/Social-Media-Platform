@@ -1,0 +1,168 @@
+version: "3.8"
+
+services:
+
+  # ============================
+  # POSTGRES DATABASE
+  # ============================
+  postgres-db:
+    image: postgres:14
+    container_name: postgres-db
+    restart: always
+    environment:
+      POSTGRES_DB: socialmedia
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+
+  # ============================
+  # RABBITMQ (Optional for events)
+  # ============================
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    restart: always
+    ports:
+      - "5672:5672"
+      - "15672:15672"  # management UI
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: admin
+
+
+  # ============================
+  # EUREKA DISCOVERY SERVER
+  # ============================
+  service-discovery:
+    build: ./service-discovery
+    container_name: service-discovery
+    ports:
+      - "8761:8761"
+    depends_on:
+      - postgres-db
+
+
+  # ============================
+  # API GATEWAY
+  # ============================
+  api-gateway:
+    build: ./api-gateway
+    container_name: api-gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - service-discovery
+      - user-service
+      - post-service
+      - notification-service
+      - chat-service
+      - media-service
+      - analytics-service
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+
+
+  # ============================
+  # USER SERVICE
+  # ============================
+  user-service:
+    build: ./user-service
+    container_name: user-service
+    depends_on:
+      - postgres-db
+      - service-discovery
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+
+
+  # ============================
+  # POST SERVICE
+  # ============================
+  post-service:
+    build: ./post-service
+    container_name: post-service
+    depends_on:
+      - postgres-db
+      - service-discovery
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+
+
+  # ============================
+  # NOTIFICATION SERVICE
+  # ============================
+  notification-service:
+    build: ./notification-service
+    container_name: notification-service
+    depends_on:
+      - postgres-db
+      - service-discovery
+      - rabbitmq
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+
+
+  # ============================
+  # CHAT SERVICE
+  # ============================
+  chat-service:
+    build: ./chat-service
+    container_name: chat-service
+    depends_on:
+      - postgres-db
+      - service-discovery
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+
+
+  # ============================
+  # MEDIA SERVICE
+  # ============================
+  media-service:
+    build: ./media-service
+    container_name: media-service
+    depends_on:
+      - postgres-db
+      - service-discovery
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    volumes:
+      - ./media-service/uploads:/uploads
+
+
+  # ============================
+  # ANALYTICS SERVICE
+  # ============================
+  analytics-service:
+    build: ./analytics-service
+    container_name: analytics-service
+    depends_on:
+      - postgres-db
+      - service-discovery
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+
+
+  # ============================
+  # FRONTEND (REACT)
+  # ============================
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api-gateway
+    environment:
+      - REACT_APP_API_URL=http://localhost:8080/api
+
+
+# ============================
+# VOLUMES
+# ============================
+volumes:
+  postgres_data:

@@ -1,0 +1,12 @@
+C:\Users\visha\Downloads\social-media-platform\user-service\src\main\java\com\socialmedia\user\model\Follower.java
+C:\Users\visha\Downloads\social-media-platform\user-service\src\main\java\com\socialmedia\user\security\JwtService.java
+C:\Users\visha\Downloads\social-media-platform\user-service\src\main\java\com\socialmedia\user\dto\LoginRequest.java
+C:\Users\visha\Downloads\social-media-platform\user-service\src\main\java\com\socialmedia\user\repository\UserRepository.java
+C:\Users\visha\Downloads\social-media-platform\user-service\src\main\java\com\socialmedia\user\security\SecurityConfig.java
+C:\Users\visha\Downloads\social-media-platform\user-service\src\main\java\com\socialmedia\user\repository\FollowerRepository.java
+C:\Users\visha\Downloads\social-media-platform\user-service\src\main\java\com\socialmedia\user\service\UserService.java
+C:\Users\visha\Downloads\social-media-platform\user-service\src\main\java\com\socialmedia\user\controller\AuthController.java
+C:\Users\visha\Downloads\social-media-platform\user-service\src\main\java\com\socialmedia\user\dto\AuthResponse.java
+C:\Users\visha\Downloads\social-media-platform\user-service\src\main\java\com\socialmedia\user\dto\RegisterRequest.java
+C:\Users\visha\Downloads\social-media-platform\user-service\src\main\java\com\socialmedia\user\model\User.java
+C:\Users\visha\Downloads\social-media-platform\user-service\src\main\java\com\socialmedia\user\UserServiceApplication.java

@@ -1,0 +1,12 @@
+com\socialmedia\user\repository\FollowerRepository.class
+com\socialmedia\user\service\UserService.class
+com\socialmedia\user\model\User.class
+com\socialmedia\user\dto\RegisterRequest.class
+com\socialmedia\user\security\SecurityConfig.class
+com\socialmedia\user\repository\UserRepository.class
+com\socialmedia\user\security\JwtService.class
+com\socialmedia\user\UserServiceApplication.class
+com\socialmedia\user\model\Follower.class
+com\socialmedia\user\controller\AuthController.class
+com\socialmedia\user\dto\AuthResponse.class
+com\socialmedia\user\dto\LoginRequest.class

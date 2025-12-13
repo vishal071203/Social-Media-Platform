@@ -1,0 +1,5 @@
+com\socialmedia\notification\model\Notification.class
+com\socialmedia\notification\controller\NotificationController.class
+com\socialmedia\notification\NotificationServiceApplication.class
+com\socialmedia\notification\service\NotificationService.class
+com\socialmedia\notification\repository\NotificationRepository.class

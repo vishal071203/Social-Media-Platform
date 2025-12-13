@@ -1,0 +1,5 @@
+com\socialmedia\media\service\MediaService.class
+com\socialmedia\media\repository\MediaRepository.class
+com\socialmedia\media\controller\MediaController.class
+com\socialmedia\media\MediaServiceApplication.class
+com\socialmedia\media\model\MediaFile.class

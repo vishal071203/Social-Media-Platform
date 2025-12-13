@@ -1,0 +1,5 @@
+com\socialmedia\analytics\controller\AnalyticsController.class
+com\socialmedia\analytics\repository\AnalyticsRepository.class
+com\socialmedia\analytics\model\AnalyticsEvent.class
+com\socialmedia\analytics\service\AnalyticsService.class
+com\socialmedia\analytics\AnalyticsServiceApplication.class

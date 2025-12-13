@@ -1,0 +1,6 @@
+com\socialmedia\chat\config\ChatHandler.class
+com\socialmedia\chat\config\WebSocketConfig.class
+com\socialmedia\chat\controller\ChatController.class
+com\socialmedia\chat\ChatServiceApplication.class
+com\socialmedia\chat\model\ChatMessage.class
+com\socialmedia\chat\repository\ChatMessageRepository.class
